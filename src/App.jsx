@@ -13,7 +13,7 @@ import {
   Sparkles,
   Home,
 } from 'lucide-react';
-import { apiRequest, getAdminToken, setAdminToken, formatMoney } from './api.js';
+import { apiRequest, getAdminToken, setAdminToken, formatMoney, assetUrl, IS_STATIC_MODE } from './api.js';
 import Navbar from './components/Navbar.jsx';
 import PropertyCard from './components/PropertyCard.jsx';
 import PropertyDetailModal from './components/PropertyDetailModal.jsx';
@@ -47,8 +47,16 @@ const QUICK_CHIPS = [
   'Shared Room / PG',
 ];
 
+function getInitialRoute() {
+  if (IS_STATIC_MODE) {
+    const h = window.location.hash.replace(/^#/, '');
+    return h || '/';
+  }
+  return window.location.pathname || '/';
+}
+
 export default function App() {
-  const [route, setRoute] = useState(() => window.location.pathname || '/');
+  const [route, setRoute] = useState(getInitialRoute);
   const [settings, setSettings] = useState(DEFAULT_SETTINGS);
   const [amenityOptions, setAmenityOptions] = useState([]);
   const [presetGallery, setPresetGallery] = useState([]);
@@ -95,7 +103,9 @@ export default function App() {
   }, []);
 
   const navigate = useCallback((path) => {
-    if (window.location.pathname !== path) {
+    if (IS_STATIC_MODE) {
+      window.location.hash = path === '/' ? '' : path;
+    } else if (window.location.pathname !== path) {
       window.history.pushState({}, '', path);
     }
     setRoute(path);
@@ -103,6 +113,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (IS_STATIC_MODE) {
+      const onHash = () => setRoute(window.location.hash.replace(/^#/, '') || '/');
+      window.addEventListener('hashchange', onHash);
+      return () => window.removeEventListener('hashchange', onHash);
+    }
     const onPop = () => setRoute(window.location.pathname || '/');
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -323,7 +338,7 @@ export default function App() {
       <section className="hero">
         <div className="container">
           <div className="hero-shell">
-            <img className="hero-bg" src="/images/hero.jpg" alt="Sunlit modern apartment living room" />
+            <img className="hero-bg" src={assetUrl('/images/hero.jpg')} alt="Sunlit modern apartment living room" />
             <div className="hero-overlay" />
 
             <div className="hero-content">

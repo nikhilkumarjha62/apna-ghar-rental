@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin, Heart, BedDouble, Maximize2, Sofa, Camera, Sparkles } from 'lucide-react';
-import { formatMoney } from '../api.js';
+import { formatMoney, assetUrl } from '../api.js';
 
 function statusBadgeClass(status) {
   const s = (status || '').toLowerCase();
@@ -24,7 +24,7 @@ export default function PropertyCard({
   return (
     <article className="property-card">
       <div className="card-media" onClick={() => onView(property)}>
-        <img src={cover} alt={property.title} loading="lazy" />
+        <img src={assetUrl(cover)} alt={property.title} loading="lazy" />
         <div className="card-badges">
           <span className={`badge ${statusBadgeClass(property.status)}`}>{property.status}</span>
           {property.featured && (

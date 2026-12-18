@@ -1,4 +1,15 @@
 const TOKEN_KEY = 'nestkey_admin_token';
+export const IS_STATIC_MODE = import.meta.env.VITE_STATIC_MODE === 'true';
+
+export function assetUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:')) return url;
+  const base = import.meta.env.BASE_URL || '/';
+  if (url.startsWith('/')) {
+    return `${base.replace(/\/$/, '')}${url}`;
+  }
+  return `${base}${url}`;
+}
 
 export function getAdminToken() {
   try {
@@ -18,6 +29,10 @@ export function setAdminToken(token) {
 }
 
 export async function apiRequest(url, options = {}) {
+  if (IS_STATIC_MODE) {
+    const { handleStaticApi } = await import('./staticStore.js');
+    return handleStaticApi(url, options);
+  }
   const headers = { ...(options.headers || {}) };
   if (options.body && !(options.body instanceof FormData)) {
     headers['Content-Type'] = 'application/json';

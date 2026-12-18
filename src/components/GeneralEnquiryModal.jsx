@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, Trash2, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { apiRequest, formatMoney } from '../api.js';
+import { apiRequest, formatMoney, assetUrl } from '../api.js';
 
 export function GeneralEnquiryModal({ settings, onClose, onNotify }) {
   const [form, setForm] = useState({
@@ -202,7 +202,7 @@ export function SavedDrawer({ properties, currencySymbol, onClose, onRemove, onV
           ) : (
             properties.map((prop) => (
               <div key={prop.id} className="saved-item">
-                <img src={prop.images?.[0] || '/images/flat-2bhk.jpg'} alt={prop.title} />
+                <img src={assetUrl(prop.images?.[0] || '/images/flat-2bhk.jpg')} alt={prop.title} />
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                     <strong style={{ fontSize: 14.5 }}>{prop.title}</strong>

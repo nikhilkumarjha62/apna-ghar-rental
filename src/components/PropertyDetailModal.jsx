@@ -14,7 +14,7 @@ import {
   Shield,
   MessageCircle,
 } from 'lucide-react';
-import { apiRequest, formatMoney, formatDate } from '../api.js';
+import { apiRequest, formatMoney, formatDate, assetUrl, IS_STATIC_MODE } from '../api.js';
 
 const TIME_SLOTS = ['10:00 AM', '12:00 PM', '3:00 PM', '5:00 PM', '7:00 PM'];
 
@@ -153,7 +153,9 @@ export default function PropertyDetailModal({
   }
 
   function handleShare() {
-    const shareUrl = `${window.location.origin}/property/${property.id}`;
+    const shareUrl = IS_STATIC_MODE
+      ? `${window.location.origin}${window.location.pathname}#/property/${property.id}`
+      : `${window.location.origin}/property/${property.id}`;
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(shareUrl).then(() => onNotify('Property link copied to clipboard!'));
     } else {
@@ -199,7 +201,7 @@ export default function PropertyDetailModal({
             {/* Left column */}
             <div>
               <div className="gallery-main">
-                <img src={photos[activePhoto] || photos[0]} alt={`${property.title} photo ${activePhoto + 1}`} />
+                <img src={assetUrl(photos[activePhoto] || photos[0])} alt={`${property.title} photo ${activePhoto + 1}`} />
                 {photos.length > 1 && (
                   <>
                     <button
@@ -230,7 +232,7 @@ export default function PropertyDetailModal({
                       className={`gallery-thumb ${idx === activePhoto ? 'active' : ''}`}
                       onClick={() => setActivePhoto(idx)}
                     >
-                      <img src={url} alt={`Thumbnail ${idx + 1}`} />
+                      <img src={assetUrl(url)} alt={`Thumbnail ${idx + 1}`} />
                     </button>
                   ))}
                 </div>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Upload, Plus, Trash2, Star, Link2 } from 'lucide-react';
-import { apiRequest } from '../api.js';
+import { apiRequest, assetUrl } from '../api.js';
 
 const EMPTY_FORM = {
   title: '',
@@ -405,7 +405,7 @@ export default function AdminPropertyForm({
             <div className="photo-manager-grid" style={{ marginBottom: 10 }}>
               {form.images.map((url, idx) => (
                 <div key={`${url}-${idx}`} className={`photo-tile ${idx === 0 ? 'cover' : ''}`}>
-                  <img src={url} alt={`Photo ${idx + 1}`} />
+                  <img src={assetUrl(url)} alt={`Photo ${idx + 1}`} />
                   <div className="photo-tile-actions">
                     {idx === 0 ? (
                       <span className="photo-tile-btn" style={{ background: 'var(--accent)' }}>Cover</span>
@@ -458,7 +458,7 @@ export default function AdminPropertyForm({
                       className="preset-btn"
                       onClick={() => update('images', [...form.images, p.url])}
                     >
-                      <img src={p.url} alt={p.label} />
+                      <img src={assetUrl(p.url)} alt={p.label} />
                       <span>{p.label}</span>
                     </button>
                   ))}

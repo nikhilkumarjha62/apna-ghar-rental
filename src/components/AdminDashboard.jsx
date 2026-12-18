@@ -19,7 +19,7 @@ import {
   Search,
   RefreshCw,
 } from 'lucide-react';
-import { apiRequest, formatMoney, formatDate, exportCSV, setAdminToken } from '../api.js';
+import { apiRequest, formatMoney, formatDate, exportCSV, setAdminToken, assetUrl } from '../api.js';
 import AdminPropertyForm from './AdminPropertyForm.jsx';
 
 function statusClass(status) {
@@ -514,7 +514,7 @@ export default function AdminDashboard({
                     <tr key={prop.id}>
                       <td>
                         <div className="table-prop-cell">
-                          <img className="table-thumb" src={prop.images?.[0] || '/images/flat-2bhk.jpg'} alt={prop.title} />
+                          <img className="table-thumb" src={assetUrl(prop.images?.[0] || '/images/flat-2bhk.jpg')} alt={prop.title} />
                           <div>
                             <strong>{prop.title}</strong>
                             <div style={{ fontSize: 12, color: 'var(--ink-soft)' }}>
